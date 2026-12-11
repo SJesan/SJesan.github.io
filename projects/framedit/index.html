@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FramedIt case study — M. M. Sadikul Islam</title>
+    <meta
+      name="description"
+      content="FramedIt is a study management platform for Bangladeshi university students — syllabi, past questions, schedules, notes, and AI study tools, built with Next.js and Supabase."
+    />
+    <meta name="author" content="M. M. Sadikul Islam" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sadikuljesan.me/projects/framedit/" />
+
+    <meta name="theme-color" content="#f7f9fc" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sadikuljesan.me/projects/framedit/" />
+    <meta property="og:title" content="FramedIt case study — study management for university students" />
+    <meta
+      property="og:description"
+      content="A Next.js and Supabase platform bringing syllabi, past questions, schedules, notes, and AI study tools into one place."
+    />
+    <meta property="og:image" content="https://sadikuljesan.me/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="M. M. Sadikul Islam — AI/ML, computer vision, and full-stack development" />
+    <meta property="og:site_name" content="M. M. Sadikul Islam" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FramedIt case study — study management for university students" />
+    <meta
+      name="twitter:description"
+      content="A Next.js and Supabase platform bringing syllabi, past questions, schedules, notes, and AI study tools into one place."
+    />
+    <meta name="twitter:image" content="https://sadikuljesan.me/assets/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/assets/fonts/space-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FramedIt",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://framedit.tech",
+        "description": "A study management platform for Bangladeshi university students with syllabi, past questions, schedules, notes, and AI study tools, built with Next.js and Supabase.",
+        "author": {
+          "@type": "Person",
+          "name": "M. M. Sadikul Islam",
+          "url": "https://sadikuljesan.me/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="M. M. Sadikul Islam — home">
+          <span class="brand-full">M. M. Sadikul Islam</span>
+          <span class="brand-short">Sadikul Islam</span>
+        </a>
+        <div class="header-actions">
+          <button
+            class="icon-btn theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to dark theme"
+            title="Switch theme"
+          >
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="case-hero" aria-labelledby="case-title">
+        <div class="container">
+          <a class="breadcrumb" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+          <p class="eyebrow">Case study</p>
+          <h1 id="case-title">FramedIt</h1>
+          <p class="case-subtitle">Study management platform for Bangladeshi university students</p>
+          <p class="case-lead">
+            A team-built web app that brings syllabi, past questions, schedules, notes, and AI study tools
+            into one place. A finalist at The Infinity AI BuildFest 2026 at BRAC University, organized by
+            CloudCamp Bangladesh.
+          </p>
+          <ul class="case-meta" aria-label="Recognition and technologies">
+            <li class="badge badge-success">The Infinity AI BuildFest 2026 finalist</li>
+            <li class="badge">BRAC University</li>
+            <li class="badge">Next.js</li>
+            <li class="badge">Supabase</li>
+            <li class="badge">AI study tools</li>
+          </ul>
+          <div class="case-links">
+            <a class="btn btn-primary" href="https://framedit.tech" target="_blank" rel="noopener noreferrer"
+              >Visit framedit.tech <span aria-hidden="true">↗</span></a
+            >
+            <a class="btn btn-secondary" href="/#projects">All projects</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="container case-layout">
+        <article class="case-content">
+          <section class="case-section" id="problem" aria-labelledby="problem-title">
+            <h2 id="problem-title">Problem</h2>
+            <p>
+              University study material in Bangladesh is scattered. A syllabus lives in one PDF, past
+              questions in a shared drive, the class schedule in a group chat, and notes wherever each
+              student happened to save them. Planning a semester means stitching all of that together by
+              hand — and repeating the work every term.
+            </p>
+            <p>
+              FramedIt set out to give students one place for the material they already use, with study
+              tools layered on top instead of yet another folder to manage.
+            </p>
+          </section>
+
+          <section class="case-section" id="approach" aria-labelledby="approach-title">
+            <h2 id="approach-title">Approach</h2>
+            <ul>
+              <li>
+                <strong>One workspace per student.</strong> Syllabi, past questions, schedules, and notes
+                live together, so the semester plan and the source material are in the same place.
+              </li>
+              <li>
+                <strong>Next.js and Supabase.</strong> The app is built on Next.js with Supabase for data
+                and accounts, which kept the team focused on product work rather than infrastructure.
+              </li>
+              <li>
+                <strong>AI study tools.</strong> Study helpers are part of the platform, alongside the
+                course material students already use.
+              </li>
+              <li>
+                <strong>Built as a team.</strong> FramedIt was delivered as a team project for The
+                Infinity AI BuildFest 2026, organized by CloudCamp Bangladesh at BRAC University.
+              </li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="result" aria-labelledby="result-title">
+            <h2 id="result-title">Result</h2>
+            <p>
+              FramedIt is live at
+              <a class="text-link" href="https://framedit.tech" target="_blank" rel="noopener noreferrer"
+                >framedit.tech <span aria-hidden="true">↗</span></a
+              >, where students can use the platform directly. The project was a finalist at The Infinity
+              AI BuildFest 2026 at BRAC University, and the team holds a participation certificate from
+              the event.
+            </p>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <strong>Finalist</strong>
+                <span>The Infinity AI BuildFest 2026</span>
+              </div>
+              <div class="case-metric">
+                <strong>Live</strong>
+                <span>framedit.tech</span>
+              </div>
+              <div class="case-metric">
+                <strong>Next.js</strong>
+                <span>with Supabase</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-section" id="limitation" aria-labelledby="limitation-title">
+            <h2 id="limitation-title">Honest limitation</h2>
+            <p>
+              This page states only what is documented. Usage numbers, AI model details, and adoption are
+              not measured or documented, so none are claimed here. The project is a student-built team
+              product and has not been evaluated against a formal study-workflow benchmark.
+            </p>
+            <p>
+              Building it also made the limits of the concept clear: content quality depends on students
+              contributing correct syllabi and past questions, and an AI study tool is only as useful as
+              the material it is grounded in.
+            </p>
+            <!-- TODO (owner): add FramedIt limitations, current status, and any confirmed usage figures here. -->
+          </section>
+
+          <nav class="case-footer-nav" aria-label="Case study navigation">
+            <a class="text-link" href="/projects/rxbondhu/"
+              ><span aria-hidden="true">←</span> Previous case study: RxBondhu</a
+            >
+            <a class="text-link" href="/#projects">All projects <span aria-hidden="true">→</span></a>
+          </nav>
+        </article>
+
+        <aside class="case-aside" aria-label="Project facts">
+          <div class="card case-facts">
+            <h2>Project facts</h2>
+            <dl>
+              <div>
+                <dt>Project</dt>
+                <dd>FramedIt — study management platform</dd>
+              </div>
+              <div>
+                <dt>Context</dt>
+                <dd>The Infinity AI BuildFest 2026, BRAC University, organized by CloudCamp Bangladesh</dd>
+              </div>
+              <div>
+                <dt>Team</dt>
+                <dd>Team project</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>Next.js, Supabase</dd>
+              </div>
+              <div>
+                <dt>Features</dt>
+                <dd>Syllabi, past questions, schedules, notes, AI study tools</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Live at framedit.tech</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="case-callout">
+            <strong>Recognition:</strong> finalist at The Infinity AI BuildFest 2026, with a participation
+            certificate.
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span data-year></span> M. M. Sadikul Islam</p>
+        <p class="footer-note"><a href="/">Back to the portfolio</a></p>
+        <a href="/#contact">Contact <span aria-hidden="true">→</span></a>
+      </div>
+    </footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>
