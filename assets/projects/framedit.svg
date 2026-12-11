@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="framed-title framed-desc">
+  <title id="framed-title">FramedIt</title>
+  <desc id="framed-desc">A study platform interface with syllabi, schedules, notes, and AI study tools.</desc>
+  <defs>
+    <linearGradient id="framed-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07101f" />
+      <stop offset="1" stop-color="#141a3d" />
+    </linearGradient>
+    <linearGradient id="framed-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#818cf8" />
+    </linearGradient>
+    <pattern id="framed-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#framed-bg)" />
+  <rect width="800" height="500" fill="url(#framed-grid)" />
+  <circle cx="120" cy="90" r="160" fill="#818cf8" opacity="0.09" />
+  <circle cx="700" cy="430" r="190" fill="#38bdf8" opacity="0.08" />
+
+  <!-- Browser window -->
+  <g transform="translate(120 80)">
+    <rect width="560" height="340" rx="18" fill="#0b1424" stroke="#2f4462" />
+    <path d="M0 18A18 18 0 0 1 18 0h524a18 18 0 0 1 18 18v26H0Z" fill="#132238" />
+    <circle cx="24" cy="22" r="5" fill="#f87171" />
+    <circle cx="42" cy="22" r="5" fill="#fbbf24" />
+    <circle cx="60" cy="22" r="5" fill="#34d399" />
+    <rect x="86" y="14" width="230" height="16" rx="8" fill="#0b1424" />
+
+    <!-- Sidebar -->
+    <rect x="0" y="44" width="150" height="296" fill="#0f1b2e" />
+    <rect x="24" y="76" width="102" height="10" rx="5" fill="#38bdf8" />
+    <rect x="24" y="106" width="78" height="8" rx="4" fill="#475569" />
+    <rect x="24" y="130" width="92" height="8" rx="4" fill="#475569" />
+    <rect x="24" y="154" width="70" height="8" rx="4" fill="#475569" />
+
+    <!-- Book icon -->
+    <path d="M30 200h36a8 8 0 0 1 8 8v42a8 8 0 0 0-8-8H30Z" fill="#1d2b42" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M74 200H58a8 8 0 0 0-8 8v42a8 8 0 0 1 8-8h16Z" fill="#132238" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round" />
+
+    <!-- Main heading -->
+    <rect x="174" y="70" width="150" height="20" rx="10" fill="#e2e8f0" />
+    <rect x="174" y="104" width="340" height="1" fill="#1d2b42" />
+
+    <!-- Calendar / schedule cards -->
+    <g>
+      <rect x="174" y="128" width="104" height="74" rx="9" fill="#111f36" stroke="#1d2b42" />
+      <rect x="188" y="142" width="42" height="8" rx="4" fill="#38bdf8" />
+      <rect x="188" y="160" width="70" height="6" rx="3" fill="#475569" />
+      <rect x="188" y="174" width="56" height="6" rx="3" fill="#475569" />
+      <rect x="188" y="188" width="64" height="4" rx="2" fill="#2f4462" />
+    </g>
+    <g>
+      <rect x="292" y="128" width="104" height="74" rx="9" fill="#111f36" stroke="#1d2b42" />
+      <rect x="306" y="142" width="52" height="8" rx="4" fill="#818cf8" />
+      <rect x="306" y="160" width="72" height="6" rx="3" fill="#475569" />
+      <rect x="306" y="174" width="48" height="6" rx="3" fill="#475569" />
+      <rect x="306" y="188" width="66" height="4" rx="2" fill="#2f4462" />
+    </g>
+    <g>
+      <rect x="410" y="128" width="104" height="74" rx="9" fill="#111f36" stroke="#1d2b42" />
+      <rect x="424" y="142" width="36" height="8" rx="4" fill="#34d399" />
+      <rect x="424" y="160" width="68" height="6" rx="3" fill="#475569" />
+      <rect x="424" y="174" width="54" height="6" rx="3" fill="#475569" />
+      <rect x="424" y="188" width="60" height="4" rx="2" fill="#2f4462" />
+    </g>
+
+    <!-- Notes -->
+    <rect x="174" y="226" width="220" height="9" rx="4.5" fill="#cbd5e1" />
+    <rect x="174" y="248" width="340" height="7" rx="3.5" fill="#334155" />
+    <rect x="174" y="266" width="300" height="7" rx="3.5" fill="#334155" />
+    <rect x="174" y="284" width="320" height="7" rx="3.5" fill="#334155" />
+
+    <!-- AI sparkle -->
+    <g transform="translate(494 78)">
+      <path d="M0 0c2 11 9 18 20 20-11 2-18 9-20 20-2-11-9-18-20-20C-9 18-2 11 0 0Z" fill="#fbbf24" />
+      <circle cx="24" cy="24" r="3" fill="#fbbf24" opacity="0.7" />
+    </g>
+  </g>
+</svg>

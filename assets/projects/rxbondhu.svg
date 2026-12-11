@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="rxb-title rxb-desc">
+  <title id="rxb-title">RxBondhu</title>
+  <desc id="rxb-desc">A handwritten prescription being scanned into a structured medicine schedule.</desc>
+  <defs>
+    <linearGradient id="rxb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07101f" />
+      <stop offset="1" stop-color="#10243d" />
+    </linearGradient>
+    <linearGradient id="rxb-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rxb-pill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#818cf8" />
+    </linearGradient>
+    <pattern id="rxb-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#rxb-bg)" />
+  <rect width="800" height="500" fill="url(#rxb-grid)" />
+  <circle cx="110" cy="80" r="150" fill="#38bdf8" opacity="0.08" />
+  <circle cx="710" cy="430" r="190" fill="#818cf8" opacity="0.09" />
+
+  <!-- Prescription sheet -->
+  <g transform="rotate(-6 320 250)">
+    <rect x="170" y="75" width="300" height="350" rx="16" fill="#f8fafc" />
+    <rect x="195" y="104" width="120" height="14" rx="7" fill="#0f172a" opacity="0.85" />
+    <rect x="195" y="134" width="210" height="8" rx="4" fill="#94a3b8" />
+    <rect x="195" y="154" width="176" height="8" rx="4" fill="#cbd5e1" />
+
+    <path d="M195 205c20-14 34 12 54 0s30 10 52-2 28 10 48-2" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M195 236c16-10 28 10 44 0s34 8 50-2 30 10 48-1 24 6 36 1" stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M195 267c22-12 30 10 50 0s26 8 44-2 34 10 52-1" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M195 298c18-8 30 10 48 0s28 8 46-2 26 8 40 0" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round" />
+
+    <path d="M195 344h250M195 368h210M195 392h150" stroke="#e2e8f0" stroke-width="1" />
+
+    <circle cx="405" cy="345" r="35" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.75" />
+    <text x="405" y="353" text-anchor="middle" font-family="monospace" font-size="21" fill="#0284c7">Rx</text>
+  </g>
+
+  <!-- Scan beam -->
+  <rect x="150" y="214" width="380" height="82" fill="url(#rxb-beam)" opacity="0.85" transform="skewX(-6)" />
+  <path d="M142 258h418" stroke="#38bdf8" stroke-width="2" opacity="0.85" />
+
+  <!-- Capsule -->
+  <g transform="rotate(28 650 300)">
+    <rect x="596" y="270" width="112" height="56" rx="28" fill="url(#rxb-pill)" />
+    <path d="M652 270v56" stroke="#07101f" stroke-opacity="0.25" stroke-width="2" />
+    <rect x="596" y="270" width="56" height="56" rx="28" fill="#f8fafc" opacity="0.92" />
+  </g>
+
+  <!-- Verified badge -->
+  <circle cx="628" cy="162" r="30" fill="#34d399" opacity="0.14" />
+  <path d="m614 162 9 9 19-21" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Small accent dots -->
+  <circle cx="580" cy="210" r="4" fill="#38bdf8" opacity="0.8" />
+  <circle cx="700" cy="240" r="3" fill="#818cf8" opacity="0.8" />
+  <circle cx="560" cy="390" r="5" fill="#38bdf8" opacity="0.5" />
+</svg>

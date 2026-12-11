@@ -3,381 +3,730 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>M. M. Sadikul Islam Jesan | Portfolio</title>
+    <title>M. M. Sadikul Islam — AI/ML &amp; Computer Vision Portfolio</title>
     <meta
       name="description"
-      content="M. M. Sadikul Islam Jesan is a final-semester Computer Science and Engineering student from IIUC, Bangladesh, focused on web development and AI/ML engineering."
+      content="M. M. Sadikul Islam is a final-semester CSE student at IIUC, building computer vision and full-stack projects. Open to AI/ML internships and ML engineer roles."
     />
-    <meta property="og:title" content="M. M. Sadikul Islam Jesan | Portfolio" />
+    <meta name="author" content="M. M. Sadikul Islam" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sadikuljesan.me/" />
+
+    <meta name="theme-color" content="#f7f9fc" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sadikuljesan.me/" />
+    <meta property="og:title" content="M. M. Sadikul Islam — AI/ML &amp; Computer Vision Portfolio" />
     <meta
       property="og:description"
-      content="Portfolio website for M. M. Sadikul Islam Jesan, a CSE student and aspiring AI/ML engineer."
+      content="Final-semester CSE student at IIUC, building computer vision and full-stack projects. Open to AI/ML internships and ML engineer roles."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://sadikuljesan.me/assets/profile.jpg" />
-    <meta property="og:url" content="https://sadikuljesan.me/" />
+    <meta property="og:image" content="https://sadikuljesan.me/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="M. M. Sadikul Islam — AI/ML, computer vision, and full-stack development" />
+    <meta property="og:site_name" content="M. M. Sadikul Islam" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+    <meta name="twitter:title" content="M. M. Sadikul Islam — AI/ML &amp; Computer Vision Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Final-semester CSE student at IIUC, building computer vision and full-stack projects. Open to AI/ML internships and ML engineer roles."
     />
+    <meta name="twitter:image" content="https://sadikuljesan.me/assets/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="/assets/fonts/space-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+
+    <noscript>
+      <style>
+        .menu-btn {
+          display: none !important;
+        }
+        .site-nav {
+          display: flex !important;
+          flex-wrap: wrap;
+          gap: 0.5rem 0.9rem;
+          font-size: 0.8rem;
+        }
+        .header-inner {
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+
+          var themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) {
+            themeColor.setAttribute('content', theme === 'dark' ? '#050b16' : '#f7f9fc');
+          }
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "M. M. Sadikul Islam",
+        "jobTitle": "CSE student and aspiring AI/ML engineer",
+        "url": "https://sadikuljesan.me/",
+        "email": "mailto:sadikul.jesan@gmail.com",
+        "sameAs": [
+          "https://github.com/SJesan",
+          "https://www.linkedin.com/in/sadikul-islam-jesan/",
+          "https://codeforces.com/profile/Sadikul_Jesan"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "International Islamic University Chittagong (IIUC)"
+        },
+        "knowsAbout": [
+          "Computer vision",
+          "Machine learning",
+          "PyTorch",
+          "Full-stack development",
+          "Next.js",
+          "Supabase"
+        ],
+        "description": "Final-semester Computer Science and Engineering student at IIUC, moving from web development into AI/ML engineering."
+      }
+    </script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href="#hero" aria-label="M. M. Sadikul Islam Jesan home">
-          <span class="brand-full">M. M. Sadikul Islam <span class="highlight">Jesan</span></span>
-          <span class="brand-short" aria-hidden="true">M. M. S. I. <span class="highlight">Jesan</span></span>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="M. M. Sadikul Islam — home">
+          <span class="brand-full">M. M. Sadikul Islam</span>
+          <span class="brand-short">Sadikul Islam</span>
         </a>
-        <nav class="site-nav" aria-label="Main navigation">
-          <a class="nav-link" href="#about">About</a>
-          <a class="nav-link" href="#projects">Projects</a>
-          <a class="nav-link" href="#research">Research</a>
-          <a class="nav-link" href="#experience">Experience</a>
-          <a class="nav-link" href="#skills">Skills</a>
-          <a class="nav-link" href="#education">Education</a>
-          <a class="nav-link" href="#contact">Contact</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-          <span class="toggle-icon" aria-hidden="true">☀️</span>
-        </button>
+
+        <div class="header-actions">
+          <button
+            class="icon-btn theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to dark theme"
+            title="Switch theme"
+          >
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+          </button>
+
+          <button
+            class="icon-btn menu-btn"
+            type="button"
+            data-menu-toggle
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section id="hero" class="hero section reveal-section">
-        <canvas class="particle-canvas" aria-hidden="true"></canvas>
-        <div class="floating-orb orb-1" aria-hidden="true"></div>
-        <div class="floating-orb orb-2" aria-hidden="true"></div>
-        <div class="floating-orb orb-3" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <p class="eyebrow">Computer Science and Engineering Student</p>
-            <h1 class="hero-name">Hi, I'm M. M. Sadikul Islam <span class="highlight">Jesan</span>.</h1>
-            <p class="intro">
-              I build web experiences and move toward AI/ML engineering with a focus on
-              practical problem solving and clean, useful products.
-            </p>
-            <p class="opportunity-note">Open to AI/ML internship opportunities.</p>
-            <p class="tagline" aria-live="polite">
-              <span class="typing-text"></span>
-            </p>
-            <div class="hero-actions">
-              <a class="button primary" href="#projects">View projects</a>
-              <a class="button secondary" href="assets/cv.pdf" target="_blank" rel="noreferrer">Download CV</a>
+    <div class="mobile-menu-overlay" data-menu-overlay></div>
+
+    <nav class="mobile-menu" id="mobile-menu" data-menu aria-label="Mobile navigation">
+      <div class="mobile-menu-head">
+        <span class="brand-short">Sadikul Islam</span>
+        <button class="icon-btn" type="button" data-menu-close aria-label="Close menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="mobile-menu-foot">
+        <a href="mailto:sadikul.jesan@gmail.com">Email</a>
+        <a href="https://github.com/SJesan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sadikul-islam-jesan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <p class="eyebrow">CSE student · AI/ML · Computer vision</p>
+          <h1 id="hero-title">M. M. <span class="gradient-text">Sadikul Islam</span></h1>
+          <p class="hero-lead">
+            Final-semester CSE student moving from web development into AI/ML engineering — building
+            computer vision, full-stack, and research projects that solve practical problems.
+          </p>
+
+          <!-- TODO: Add a confirmed professional photo here if the owner wants one. -->
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn btn-secondary" href="/Sadikul_Islam_CV.pdf" download>Download CV</a>
+            <a class="btn btn-ghost" href="#contact">Contact</a>
+          </div>
+
+          <ul class="status-row" aria-label="Availability and location">
+            <li class="chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              Chattogram, Bangladesh
+            </li>
+            <li class="chip chip-accent">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>
+              Open to AI/ML internships
+            </li>
+            <li class="chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+              Graduating January 2027
+            </li>
+          </ul>
+
+          <ul class="social-row" aria-label="Social links">
+            <li><a href="https://github.com/SJesan" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/sadikul-islam-jesan/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://codeforces.com/profile/Sadikul_Jesan" target="_blank" rel="noopener noreferrer">Codeforces <span aria-hidden="true">↗</span></a></li>
+            <li><a href="mailto:sadikul.jesan@gmail.com">Email</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">About</p>
+            <h2 id="about-title">From web development to AI/ML engineering</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy" data-reveal>
+              <p>
+                I'm a final-semester Computer Science and Engineering student at International Islamic
+                University Chittagong (IIUC), graduating in January 2027. I'm moving from web development
+                into AI/ML engineering, with hands-on experience in PyTorch computer vision, team-based
+                hackathon delivery, and research. I'm a co-author of an accepted conference paper.
+              </p>
+              <p>
+                I like taking a project from a messy problem to a working product — from training a
+                handwriting classifier and checking its output against a national medicine database, to
+                building study tools for university students. I care about clean interfaces, honest
+                results, and systems that handle uncertainty safely.
+              </p>
+
+              <div class="callout">
+                <h3>What I'm looking for</h3>
+                <p>
+                  AI/ML internships, ML engineer and related roles in Dhaka, Chattogram, abroad, remote
+                  or hybrid.
+                </p>
+              </div>
+
+              <p class="muted-note">
+                Still learning ML: online courses in DataCamp and Inria scikit-learn are in progress,
+                not completed certifications.
+              </p>
             </div>
-            <ul class="social-links" aria-label="Social media links">
-              <li><a href="https://github.com/SJesan" target="_blank" rel="noreferrer">GitHub</a></li>
-              <li><a href="https://linkedin.com/in/sadikul-islam-jesan" target="_blank" rel="noreferrer">LinkedIn</a></li>
-              <li><a href="https://kaggle.com/sjesan" target="_blank" rel="noreferrer">Kaggle</a></li>
-              <li><a href="https://codeforces.com/profile/Sadikul_Jesan" target="_blank" rel="noreferrer">Codeforces</a></li>
+
+            <aside class="panel glance" aria-label="At a glance" data-reveal>
+              <h3>At a glance</h3>
+              <dl>
+                <div>
+                  <dt>Based in</dt>
+                  <dd>Chattogram, Bangladesh</dd>
+                </div>
+                <div>
+                  <dt>Education</dt>
+                  <dd>B.Sc. in CSE, IIUC</dd>
+                </div>
+                <div>
+                  <dt>Graduating</dt>
+                  <dd>January 2027</dd>
+                </div>
+                <div>
+                  <dt>Focus</dt>
+                  <dd>Computer vision, full-stack development</dd>
+                </div>
+                <div>
+                  <dt>Open to</dt>
+                  <dd>AI/ML internships and ML engineer roles</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section section-alt" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Projects</p>
+            <h2 id="projects-title">Selected work</h2>
+            <p class="section-lead">
+              Two featured builds with case studies, plus earlier projects across web, ML, and
+              coursework.
+            </p>
+          </div>
+
+          <div class="featured-list">
+            <article class="project-featured card" data-reveal>
+              <a class="project-cover" href="/projects/rxbondhu/" aria-label="Read the RxBondhu case study">
+                <img
+                  src="assets/projects/rxbondhu.svg"
+                  alt="Illustration of a handwritten prescription being scanned into a structured medicine schedule"
+                  width="800"
+                  height="500"
+                />
+              </a>
+              <div class="project-body">
+                <div class="project-kicker">
+                  <span class="badge badge-success">Hackathon COU 2026 finalist</span>
+                  <span class="muted">Healthcare &amp; Wellbeing track</span>
+                </div>
+                <h3><a href="/projects/rxbondhu/">RxBondhu</a></h3>
+                <p class="project-subtitle">Handwritten prescription reader</p>
+                <p>
+                  A safety-first reader that turns a photo of a handwritten prescription into a
+                  structured medicine schedule. Built by Team Zero-Shot for the Healthcare &amp; Wellbeing
+                  track.
+                </p>
+                <ul class="metric-list" aria-label="RxBondhu results">
+                  <li><strong>95.9%</strong><span>word-crop test accuracy</span></li>
+                  <li><strong>23,804</strong><span>DGDA brands checked</span></li>
+                  <li><strong>159</strong><span>automated tests</span></li>
+                </ul>
+                <ul class="tag-list" aria-label="RxBondhu technologies">
+                  <li>PyTorch</li>
+                  <li>EfficientNet-B0</li>
+                  <li>Gemini</li>
+                  <li>Streamlit</li>
+                  <li>GitHub Actions</li>
+                </ul>
+                <div class="link-row">
+                  <a class="text-link" href="https://rxbondhu.streamlit.app" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/SJesan/RxBondhu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="/projects/rxbondhu/">Case study <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-featured card" data-reveal>
+              <a class="project-cover" href="/projects/framedit/" aria-label="Read the FramedIt case study">
+                <img
+                  src="assets/projects/framedit.svg"
+                  alt="Illustration of a study platform with syllabi, schedules, notes, and AI tools"
+                  width="800"
+                  height="500"
+                />
+              </a>
+              <div class="project-body">
+                <div class="project-kicker">
+                  <span class="badge badge-success">The Infinity AI BuildFest 2026 finalist</span>
+                  <span class="muted">BRAC University</span>
+                </div>
+                <h3><a href="/projects/framedit/">FramedIt</a></h3>
+                <p class="project-subtitle">Study management platform</p>
+                <p>
+                  A team-built platform for Bangladeshi university students: syllabi, past questions,
+                  schedules, notes, and AI study tools. Built with Next.js and Supabase.
+                </p>
+                <ul class="tag-list" aria-label="FramedIt technologies">
+                  <li>Next.js</li>
+                  <li>Supabase</li>
+                  <li>AI study tools</li>
+                </ul>
+                <div class="link-row">
+                  <a class="text-link" href="https://framedit.tech" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="/projects/framedit/">Case study <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="compact-grid">
+            <article class="compact-card card" data-reveal>
+              <div class="compact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21c0-6 3-10 8-11-1 6-4 9-8 9" /><path d="M12 21c0-5-2-8-6-9 1 5 3 7 6 7" /></svg>
+              </div>
+              <h3>ShoshyoGhori</h3>
+              <p>Bengali agricultural app built with React, Vite, Tailwind, and Supabase.</p>
+              <ul class="tag-list" aria-label="ShoshyoGhori technologies">
+                <li>React</li>
+                <li>Vite</li>
+                <li>Tailwind</li>
+                <li>Supabase</li>
+              </ul>
+            </article>
+
+            <article class="compact-card card" data-reveal>
+              <div class="compact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0Z" /><path d="M8 3v3M12 2v4M16 3v3M9 19h6" /></svg>
+              </div>
+              <h3>Nutri-Track Academia</h3>
+              <p>Campus meal management system.</p>
+            </article>
+
+            <article class="compact-card card" data-reveal>
+              <div class="compact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 19h16" /><path d="M4 15c3-1 5-7 8-7s4 5 8 3" /><circle cx="8" cy="13" r="1.5" /><circle cx="16" cy="9" r="1.5" /></svg>
+              </div>
+              <h3>CurveFit Viz</h3>
+              <p>
+                Numerical Methods (CSE 4745) project: a C numerical engine plus an HTML5/JavaScript web
+                app implementing four regression models.
+              </p>
+              <ul class="tag-list" aria-label="CurveFit Viz technologies">
+                <li>C</li>
+                <li>HTML5</li>
+                <li>JavaScript</li>
+              </ul>
+            </article>
+
+            <article class="compact-card card" data-reveal>
+              <div class="compact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7" /><path d="M6 10v10h12V10" /><path d="M9 15a3 3 0 0 1 6 0" /></svg>
+              </div>
+              <h3>Smart Home IoT Automation System</h3>
+              <p>Computer Networks (CSE 3633) report and presentation, simulated in Cisco Packet Tracer.</p>
+              <ul class="tag-list" aria-label="Smart Home IoT technologies">
+                <li>Cisco Packet Tracer</li>
+                <li>IoT</li>
+              </ul>
+            </article>
+
+            <article class="compact-card card" data-reveal>
+              <div class="compact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>
+              </div>
+              <h3>IIUC Computer Club activity report</h3>
+              <p>Processed 245 Facebook posts into a formatted annual activity report in Excel.</p>
+              <ul class="tag-list" aria-label="Activity report tools">
+                <li>Excel</li>
+                <li>Data processing</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="section-foot" data-reveal>
+            <a class="text-link" href="https://github.com/SJesan" target="_blank" rel="noopener noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </section>
+
+      <section id="research" class="section" aria-labelledby="research-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Research</p>
+            <h2 id="research-title">Papers and thesis</h2>
+          </div>
+
+          <div class="research-grid">
+            <article class="research-card card" data-reveal>
+              <span class="badge badge-progress">B.Sc. thesis · In progress</span>
+              <h3>BioMotion-TRNG</h3>
+              <p class="research-title">
+                A Computer Vision-Based Biological True Random Number Generator Using Fish Motion for
+                Cryptographic Applications
+              </p>
+              <p>
+                Supervised by Khandaker Tayef Shahriar (IIUC). Co-authors: Mahi B Rahaman, M. Rakinul
+                Alam, Mohammed Saiful Alam Rohan.
+              </p>
+              <p class="muted-note">No results or metrics are claimed while the thesis is in progress.</p>
+              <!-- TODO: Confirm ICISET 2026 acceptance/presentation wording before publishing a status. -->
+            </article>
+
+            <article class="research-card card" data-reveal>
+              <span class="badge badge-accepted">MIET 2026 · Accepted for publication</span>
+              <h3>Early blindness detection with EfficientNetB2</h3>
+              <p class="research-title">
+                An Interpretable EfficientNetB2 Transfer Learning Framework for Early Blindness Detection
+                Through Retinal Fundus Image Analysis
+              </p>
+              <p>
+                Co-authored paper presented 8–9 October 2026 at MIET 2026. Certificate of Paper
+                Presentation.
+              </p>
+              <p>
+                Topic: early blindness detection from retinal fundus images using EfficientNetB2 transfer
+                learning with interpretability.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section section-alt" aria-labelledby="experience-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Experience &amp; activities</p>
+            <h2 id="experience-title">Where I've worked and contributed</h2>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <article class="timeline-card card">
+                <div class="timeline-top">
+                  <h3>IIUC Computer Club</h3>
+                  <span class="timeline-date">Current</span>
+                </div>
+                <ul class="role-list">
+                  <li>
+                    <p class="role">Assistant Research and Development Secretary</p>
+                    <p class="role-date">Autumn 2026 – Spring 2027</p>
+                    <p>Lead research and development activities as an executive committee member.</p>
+                  </li>
+                  <li>
+                    <p class="role">Assistant Office Secretary</p>
+                    <p class="role-date">Autumn 2025 – Spring 2026</p>
+                    <p>Led event records and coordinated teams such as logistics.</p>
+                  </li>
+                </ul>
+              </article>
+            </li>
+
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <article class="timeline-card card">
+                <div class="timeline-top">
+                  <h3>Nebulae-Soft</h3>
+                  <span class="timeline-date">Dec 2024 – Present</span>
+                </div>
+                <ul class="role-list">
+                  <li>
+                    <p class="role">Campus Ambassador (Celestique)</p>
+                    <p>Regular ambassador work connecting IIUC students with the company.</p>
+                  </li>
+                  <li>
+                    <p class="role">Web Development Intern</p>
+                    <p class="role-date">6-month internship</p>
+                    <p>Worked with HTML, CSS, JavaScript, Node.js, Express.js, and MongoDB.</p>
+                    <!-- TODO: Confirm exact internship start and end months before publishing dates. -->
+                  </li>
+                </ul>
+              </article>
+            </li>
+
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <article class="timeline-card card">
+                <div class="timeline-top">
+                  <h3>GAOTek Inc. <span class="muted">(Canada, remote)</span></h3>
+                  <span class="timeline-date">Mar – Aug 2023</span>
+                </div>
+                <ul class="role-list">
+                  <li>
+                    <p class="role">Assistant Manager, Human Resources (technical teams)</p>
+                    <p>Recruitment, onboarding, and performance management.</p>
+                  </li>
+                  <li>
+                    <p class="role">Assistant Team Leader &amp; Intern Trainer</p>
+                    <p>Coordinated a small team and trained new interns.</p>
+                  </li>
+                  <li>
+                    <p class="role">HR Intern</p>
+                    <p>Supported recruitment and onboarding activities.</p>
+                  </li>
+                </ul>
+                <p class="timeline-summary">
+                  Trained or managed 60+ interns, recruited or onboarded 25, 20 hours per week.
+                </p>
+              </article>
+            </li>
+
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <article class="timeline-card card">
+                <div class="timeline-top">
+                  <h3>Private tutor</h3>
+                  <span class="timeline-date">Ongoing</span>
+                </div>
+                <p>ICT and computer studies for English-version HSC students.</p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Skills</p>
+            <h2 id="skills-title">What I work with</h2>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-group card" data-reveal>
+              <h3>Languages</h3>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>C</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+              </ul>
+            </article>
+
+            <article class="skill-group card" data-reveal>
+              <h3>ML / computer vision</h3>
+              <ul class="pill-list">
+                <li>PyTorch</li>
+                <li>Transfer learning</li>
+                <li>EfficientNet</li>
+                <li>Computer vision</li>
+              </ul>
+              <p class="skill-note">Currently learning: scikit-learn</p>
+            </article>
+
+            <article class="skill-group card" data-reveal>
+              <h3>Web</h3>
+              <ul class="pill-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Tailwind CSS</li>
+                <li>React</li>
+                <li>Next.js</li>
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>MongoDB</li>
+                <li>Supabase</li>
+              </ul>
+            </article>
+
+            <article class="skill-group card" data-reveal>
+              <h3>Tools &amp; platforms</h3>
+              <ul class="pill-list">
+                <li>Git / GitHub</li>
+                <li>GitHub Actions CI</li>
+                <li>Streamlit</li>
+                <li>Cisco Packet Tracer</li>
+                <li>Codeforces</li>
+              </ul>
+            </article>
+
+            <article class="skill-group card" data-reveal>
+              <h3>Spoken languages</h3>
+              <ul class="pill-list">
+                <li>Bangla — fluent</li>
+                <li>English — fluent</li>
+                <li>Hindi — speaking and understanding</li>
+                <li>Urdu — speaking and understanding</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="achievements" class="section section-alt" aria-labelledby="achievements-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Achievements</p>
+            <h2 id="achievements-title">Finalist placements and certificates</h2>
+          </div>
+
+          <div class="achievement-grid">
+            <article class="achievement-card card" data-reveal>
+              <span class="badge">Finalist</span>
+              <h3>International AI Builders Congress</h3>
+              <p>December 2026 · Team “Framers”</p>
+            </article>
+
+            <article class="achievement-card card" data-reveal>
+              <span class="badge">Finalist</span>
+              <h3>The Infinity AI BuildFest 2026</h3>
+              <p>BRAC University · with FramedIt</p>
+            </article>
+
+            <article class="achievement-card card" data-reveal>
+              <span class="badge">Finalist</span>
+              <h3>Hackathon COU 2026</h3>
+              <p>Cumilla · Healthcare &amp; Wellbeing track · with RxBondhu</p>
+            </article>
+          </div>
+
+          <div class="cert-panel card" data-reveal>
+            <h3>Certificates &amp; programs</h3>
+            <ul class="check-list">
+              <li>Certificate of Paper Presentation — MIET 2026</li>
+              <li>Participation certificate — The Infinity AI BuildFest 2026</li>
+              <li>Aspire Leaders Program — certificate on LinkedIn</li>
             </ul>
           </div>
-
-          <div class="hero-visual">
-            <div class="photo-frame">
-              <img src="assets/profile.jpg" alt="Portrait of M. M. Sadikul Islam Jesan" />
-            </div>
-          </div>
         </div>
       </section>
 
-      <section id="about" class="section reveal-section">
+      <section id="contact" class="section" aria-labelledby="contact-title">
         <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">About</p>
-            <h2>Who I am</h2>
-          </div>
-
-          <div class="about-grid reveal">
-            <div>
-              <p>
-                I’m M. M. Sadikul Islam <span class="highlight">Jesan</span>, known as
-                <span class="highlight">Jesan</span>. I’m a final-semester CSE student at
-                International Islamic University Chittagong, Bangladesh, and I’m based in
-                Chittagong.
-              </p>
-              <p>
-                I work in web development, and I’m moving into AI/ML engineering. I’m a
-                part-time private tutor, and I enjoy learning by building useful tools and
-                making complex work easier to understand.
-              </p>
-            </div>
-
-            <div class="info-card">
-              <h3>Thesis</h3>
-              <p>
-                <strong>BioMotion-TRNG:</strong> A Computer Vision-Based Biological True Random
-                Number Generator Using Fish Motion for Cryptographic Applications
-              </p>
-              <p>
-                <strong>Supervisor:</strong> Khandaker Tayef Shahriar, IIUC
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="section reveal-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Projects</p>
-            <h2>Selected work</h2>
-          </div>
-
-          <div class="project-grid reveal">
-            <article class="project-card reveal-card">
-              <div class="project-header">
-                <h3>FramedIt</h3>
-                <span class="status live">Live</span>
-              </div>
-              <p>AI-powered student resource platform.</p>
-              <p class="project-tech">Next.js, Supabase, AI</p>
-              <a class="project-link" href="https://framedit.tech" target="_blank" rel="noreferrer">Visit site</a>
-            </article>
-
-            <article class="project-card reveal-card">
-              <div class="project-header">
-                <h3>ShoshyoGhori</h3>
-                <span class="status progress">In progress</span>
-              </div>
-              <p>Bengali agricultural app.</p>
-              <p class="project-tech">React, Vite, Tailwind, Supabase</p>
-            </article>
-
-            <article class="project-card reveal-card">
-              <div class="project-header">
-                <h3>Nutri-Track Academia</h3>
-                <span class="status progress">In progress</span>
-              </div>
-              <p>Campus meal management system.</p>
-              <p class="project-tech">Tech details coming soon</p>
-            </article>
-
-            <article class="project-card reveal-card">
-              <div class="project-header">
-                <h3>CurveFit Viz</h3>
-                <span class="status progress">In progress</span>
-              </div>
-              <p>Regression tool with four models.</p>
-              <p class="project-tech">C numerical engine, HTML5, JavaScript</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="research" class="section reveal-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Research</p>
-            <h2>Papers and publications</h2>
-          </div>
-
-          <div class="education-stack reveal">
-            <div class="education-card reveal-card">
-              <ul class="research-list">
-                <li>A Robust Ensemble Learning Framework for Early Blindness Detection Through Retinal Fundus Image Analysis. MIET 2026 (Accepted)</li>
-                <li>Bilateral Fundus and Demographic Fusion Using Siamese DenseNet201 for Carotid Intima-Media Thickness Classification. ICISET 2026 (Under Review)</li>
-                <li>BioMotion-TRNG: A Computer Vision-Based Biological True Random Number Generator Using Fish Motion for Cryptographic Applications. ICISET 2026 (Accepted)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section alt-section reveal-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Experience</p>
-            <h2>Where I’ve worked</h2>
-          </div>
-
-          <div class="timeline reveal">
-            <article class="timeline-item reveal-card">
-              <div class="timeline-bullet" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <h3>IIUC Computer Club</h3>
-                <div class="role-blocks">
-                  <div class="role-block">
-                    <p class="role">Assistant Research and Development Secretary</p>
-                    <p class="role-note">Autumn 2026 – Spring 2027</p>
-                    <ul>
-                      <li>Lead the club's research and development activities as an executive committee member.</li>
-                    </ul>
-                  </div>
-                  <div class="role-block">
-                    <p class="role">Assistant Office Secretary</p>
-                    <p class="role-note">Autumn 2025 – Spring 2026</p>
-                    <ul>
-                      <li>Maintained club records, prepared activity reports, and handled office communication.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="timeline-item reveal-card">
-              <div class="timeline-bullet" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <h3>Nebulae-Soft</h3>
-                <div class="role-blocks">
-                  <div class="role-block">
-                    <p class="role">Campus Ambassador</p>
-                    <ul>
-                      <li>Represent Nebulae-Soft among IIUC students and connect them with the company.</li>
-                    </ul>
-                  </div>
-                  <div class="role-block">
-                    <p class="role">Web Development Intern</p>
-                    <p class="role-note">Earlier role</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="timeline-item reveal-card">
-              <div class="timeline-bullet" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <h3>GAOTek Inc. (Canada, Remote)</h3>
-                <div class="role-blocks">
-                  <div class="role-block">
-                    <p class="role">Assistant Manager, Human Resources (Tech Teams)</p>
-                    <p class="role-note">May 2023 – Aug 2023</p>
-                    <ul>
-                      <li>Recruitment, onboarding, and performance management.</li>
-                      <li>Guide interns and junior members.</li>
-                    </ul>
-                  </div>
-                  <div class="role-block">
-                    <p class="role">Assistant Team Leader &amp; Intern Trainer</p>
-                    <p class="role-note">Apr 2023 – Jun 2023</p>
-                    <ul>
-                      <li>Coordinated a small team and trained new interns.</li>
-                    </ul>
-                  </div>
-                  <div class="role-block">
-                    <p class="role">HR Intern</p>
-                    <p class="role-note">Mar 2023 – May 2023</p>
-                    <ul>
-                      <li>Support recruitment and onboarding activities.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills" class="section alt-section reveal-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Skills</p>
-            <h2>What I work with</h2>
-          </div>
-
-          <div class="skills-grid reveal">
-            <div class="skill-group reveal-card">
-              <h3>Languages</h3>
-              <ul>
-                <li class="skill-tag">JavaScript</li>
-                <li class="skill-tag">TypeScript</li>
-                <li class="skill-tag">C</li>
-                <li class="skill-tag">Python</li>
-              </ul>
-            </div>
-
-            <div class="skill-group reveal-card">
-              <h3>Web</h3>
-              <ul>
-                <li class="skill-tag">HTML</li>
-                <li class="skill-tag">CSS</li>
-                <li class="skill-tag">Tailwind</li>
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">Next.js</li>
-                <li class="skill-tag">Supabase</li>
-              </ul>
-            </div>
-
-            <div class="skill-group reveal-card">
-              <h3>AI/ML</h3>
-              <ul>
-                <li class="skill-tag">scikit-learn</li>
-                <li class="skill-tag">Gemini API</li>
-                <li class="skill-tag">Jupyter</li>
-              </ul>
-            </div>
-
-            <div class="skill-group reveal-card">
-              <h3>Tools</h3>
-              <ul>
-                <li class="skill-tag">Git</li>
-                <li class="skill-tag">GitHub</li>
-                <li class="skill-tag">VS Code</li>
-                <li class="skill-tag">Cisco Packet Tracer</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="education" class="section reveal-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Education</p>
-            <h2>Academic background</h2>
-          </div>
-
-          <div class="education-stack reveal">
-            <div class="education-card reveal-card">
-              <p class="degree">B.Sc. in Computer Science and Engineering</p>
-              <p>International Islamic University Chittagong (IIUC)</p>
-              <p>Final semester</p>
-              <p>Graduating 2027</p>
-            </div>
-
-            <div class="education-card reveal-card">
-              <p class="degree">HSC</p>
-              <p>Dr. Abdur Razzak College, Jessore</p>
-              <p>Completed 2021</p>
-            </div>
-
-            <div class="education-card reveal-card">
-              <p class="degree">SSC</p>
-              <p>Jessore Zilla School, Jessore</p>
-              <p>Completed 2019</p>
-            </div>
-
-            <div class="education-card reveal-card">
-              <h3>Certificates</h3>
-              <p>GAOTek HR Internship certificate.</p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="section contact-section alt-section reveal-section">
-        <div class="container contact-wrap reveal">
-          <div>
+          <div class="contact-panel card" data-reveal>
             <p class="eyebrow">Contact</p>
-            <h2>Let’s connect</h2>
-          </div>
-
-          <div class="contact-box reveal-card">
-            <button class="copy-email" type="button" data-email="sadikul.jesan@gmail.com" aria-label="Copy email address">
-              <span>sadikul.jesan@gmail.com</span>
-              <span class="copy-status" role="status" aria-live="polite"></span>
-            </button>
+            <h2 id="contact-title">Hiring for AI/ML? Let's talk.</h2>
+            <p class="contact-lead">
+              Open to AI/ML internships and ML engineer roles in Dhaka, Chattogram, abroad, remote or
+              hybrid.
+            </p>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:sadikul.jesan@gmail.com">Email me</a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.linkedin.com/in/sadikul-islam-jesan/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn <span aria-hidden="true">↗</span></a
+              >
+              <a class="btn btn-secondary" href="/Sadikul_Islam_CV.pdf" download>Download CV</a>
+            </div>
             <div class="contact-links">
-              <a href="https://github.com/SJesan" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="https://linkedin.com/in/sadikul-islam-jesan" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://kaggle.com/sjesan" target="_blank" rel="noreferrer">Kaggle</a>
-              <a href="https://codeforces.com/profile/Sadikul_Jesan" target="_blank" rel="noreferrer">Codeforces</a>
+              <a href="https://github.com/SJesan" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://codeforces.com/profile/Sadikul_Jesan" target="_blank" rel="noopener noreferrer">Codeforces <span aria-hidden="true">↗</span></a>
+              <button class="copy-email" type="button" data-copy-email data-email="sadikul.jesan@gmail.com">
+                Copy email
+                <span class="copy-status" role="status" aria-live="polite"></span>
+              </button>
             </div>
           </div>
         </div>
@@ -385,16 +734,17 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-wrap">
-        <p>© <span id="year"></span> M. M. Sadikul Islam <span class="highlight">Jesan</span></p>
-        <a href="/">sadikuljesan.me</a>
+      <div class="container footer-inner">
+        <p>© <span data-year></span> M. M. Sadikul Islam</p>
+        <p class="footer-note">Built with semantic HTML, CSS, and vanilla JavaScript.</p>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
 
-    <button class="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top" aria-hidden="true" tabindex="-1">
       <span aria-hidden="true">↑</span>
     </button>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
