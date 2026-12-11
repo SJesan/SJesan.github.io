@@ -21,6 +21,8 @@ No build step or dependencies are required. Serve the folder over HTTP so root-r
 python -m http.server 8080
 ```
 
+On macOS or Linux, use `python3 -m http.server 8080` instead.
+
 Then open <http://localhost:8080>.
 
 Opening `index.html` directly with `file://` works for the homepage, but the case-study links and
@@ -77,4 +79,4 @@ projects/
 - The body uses the system UI font stack; headings use a self-hosted Space Mono subset to keep the
   page fast and avoid third-party font requests.
 - Unconfirmed items live in HTML comments marked `TODO (owner)` and must not be published as facts.
-- The source content pack is kept local in `docs/` and is not committed (see `.gitignore`).
+- The source content pack is not committed; it contains a phone number and other personal details.
