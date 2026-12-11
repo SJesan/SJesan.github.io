@@ -79,4 +79,6 @@ projects/
 - The body uses the system UI font stack; headings use a self-hosted Space Mono subset to keep the
   page fast and avoid third-party font requests.
 - Unconfirmed items live in HTML comments marked `TODO (owner)` and must not be published as facts.
+- `Sadikul_Islam_CV.pdf` is the public website CV and omits the phone number. Do not replace it with
+  the application version, which includes the phone number.
 - The source content pack is not committed; it contains a phone number and other personal details.
