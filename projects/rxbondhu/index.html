@@ -12,7 +12,7 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://sadikuljesan.me/projects/rxbondhu/" />
 
-    <meta name="theme-color" content="#f7f9fc" />
+    <meta name="theme-color" content="#04070f" />
 
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sadikuljesan.me/projects/rxbondhu/" />
@@ -37,7 +37,13 @@
     <meta name="twitter:image" content="https://sadikuljesan.me/assets/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/assets/fonts/space-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/fonts/space-grotesk-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/styles.css" />
 
     <script>
@@ -52,7 +58,7 @@
                 : 'light';
           document.documentElement.dataset.theme = theme;
         } catch (error) {
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.theme = 'dark';
         }
       })();
     </script>
@@ -126,7 +132,7 @@
           </ul>
           <div class="case-links">
             <a class="btn btn-primary" href="https://rxbondhu.streamlit.app" target="_blank" rel="noopener noreferrer"
-              >Live demo <span aria-hidden="true">↗</span></a
+              ><span>Live demo <span aria-hidden="true">↗</span></span></a
             >
             <a class="btn btn-secondary" href="https://github.com/SJesan/RxBondhu" target="_blank" rel="noopener noreferrer"
               >GitHub repository <span aria-hidden="true">↗</span></a
@@ -183,15 +189,15 @@
             <h2 id="result-title">Result</h2>
             <div class="case-metrics">
               <div class="case-metric">
-                <strong>95.9%</strong>
+                <strong data-count="95.9" data-decimals="1" data-suffix="%">95.9%</strong>
                 <span>Word-crop test accuracy (748/780)</span>
               </div>
               <div class="case-metric">
-                <strong>23,804</strong>
+                <strong data-count="23804">23,804</strong>
                 <span>DGDA-registered brands checked</span>
               </div>
               <div class="case-metric">
-                <strong>159</strong>
+                <strong data-count="159">159</strong>
                 <span>Automated tests with CI</span>
               </div>
             </div>
@@ -261,7 +267,7 @@
               </div>
               <div>
                 <dt>Data</dt>
-                <dd>4,680 handwriting images, 78 brands</dd>
+                <dd><span data-count="4680">4,680</span> handwriting images, 78 brands</dd>
               </div>
               <div>
                 <dt>Deployment</dt>

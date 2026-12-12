@@ -12,7 +12,7 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://sadikuljesan.me/projects/framedit/" />
 
-    <meta name="theme-color" content="#f7f9fc" />
+    <meta name="theme-color" content="#04070f" />
 
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sadikuljesan.me/projects/framedit/" />
@@ -37,7 +37,13 @@
     <meta name="twitter:image" content="https://sadikuljesan.me/assets/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/assets/fonts/space-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/fonts/space-grotesk-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/styles.css" />
 
     <script>
@@ -52,7 +58,7 @@
                 : 'light';
           document.documentElement.dataset.theme = theme;
         } catch (error) {
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.theme = 'dark';
         }
       })();
     </script>
@@ -124,7 +130,7 @@
           </ul>
           <div class="case-links">
             <a class="btn btn-primary" href="https://framedit.tech" target="_blank" rel="noopener noreferrer"
-              >Visit framedit.tech <span aria-hidden="true">↗</span></a
+              ><span>Visit framedit.tech <span aria-hidden="true">↗</span></span></a
             >
             <a class="btn btn-secondary" href="/#projects">All projects</a>
           </div>
