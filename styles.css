@@ -1,5 +1,5 @@
 /* ==========================================================================
-   M. M. Sadikul Islam â€” AI/ML portfolio
+   M. M. Sadikul Islam — AI/ML portfolio
    A dark-first, glass-and-glow visual system built on plain CSS.
    Contents:
    1. Fonts & design tokens
@@ -793,6 +793,19 @@ ol {
 
 :root[data-theme="light"] .hero h1 {
   text-shadow: none;
+}
+
+/* Familiar-name alias next to the formal name. Sized in em so it scales with
+   the h1 clamp, and kept in the mono label face so it reads as an aside. */
+.hero-alias {
+  display: inline-block;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.28em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  vertical-align: 0.55em;
+  white-space: nowrap;
 }
 
 .hero-role {
