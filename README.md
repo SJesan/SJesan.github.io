@@ -45,7 +45,10 @@ root-relative assets expect a server.
   both variable Latin subsets. No third-party requests.
 - **Mobile profile.** The scene drops from 148 to 66 nodes, caps the device pixel ratio at 1.5, and
   disables antialiasing on small screens. Rendering stops when the tab is hidden or the hero leaves
-  the viewport.
+  the viewport. Save-Data and 2G connections skip the scene entirely, and a lost GPU context fades
+  back to the CSS fallback instead of leaving a frozen canvas.
+- **Social previews.** The homepage and each case study have their own 1200×630 card
+  (`assets/og-*.jpg`); `assets/apple-touch-icon.png` is the 180×180 home-screen icon.
 - **Theme.** A first visit always opens in dark mode. The header toggle stores an explicit light
   choice in `localStorage`, which is restored on later visits; there is no automatic switch based on
   the operating system preference.
@@ -91,7 +94,10 @@ sitemap.xml                 three indexable URLs
 robots.txt                  crawl rules + sitemap
 Sadikul_Islam_CV.pdf        downloadable CV (phone-free public version)
 assets/
-  og-image.png              1200×630 social preview
+  og-image.jpg              1200×630 homepage social preview
+  og-rxbondhu.jpg           1200×630 case-study preview
+  og-framedit.jpg           1200×630 case-study preview
+  apple-touch-icon.png      180×180 home-screen icon
   fonts/                    self-hosted Space Grotesk + JetBrains Mono subsets
   projects/*.svg            original illustrations for the two featured projects
   profile.jpg               unused unless a photo is confirmed
