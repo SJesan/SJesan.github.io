@@ -128,6 +128,16 @@ export async function initHeroScene({ sceneEl, heroEl }) {
   renderer.domElement.setAttribute('aria-hidden', 'true');
   sceneEl.appendChild(renderer.domElement);
 
+  /* If the GPU process drops the context, stop drawing and let the CSS
+     gradient fallback take over instead of leaving a frozen canvas. */
+  const onContextLost = (event) => {
+    event.preventDefault();
+    stop();
+    heroEl.classList.remove('is-3d');
+    heroEl.classList.add('no-3d');
+  };
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
   camera.position.set(0, 0, 15.5);
@@ -612,6 +622,7 @@ export async function initHeroScene({ sceneEl, heroEl }) {
     destroy() {
       stop();
       themeObserver.disconnect();
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
       heroEl.removeEventListener('pointermove', onPointerMove);
       heroEl.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('deviceorientation', onOrientation);

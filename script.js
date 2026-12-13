@@ -168,11 +168,22 @@
     }
   });
 
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 980 && menu?.classList.contains('is-open')) {
+  /* A resize listener here read `innerWidth` during the initial mobile viewport
+     change, which forced a synchronous layout of the whole page (over a second
+     on a throttled phone). A media-query listener answers the same question
+     without touching layout. */
+  const wideViewport = window.matchMedia('(min-width: 981px)');
+  const closeMenuOnWide = (event) => {
+    if (event.matches && menu?.classList.contains('is-open')) {
       setMenuOpen(false);
     }
-  });
+  };
+
+  if (typeof wideViewport.addEventListener === 'function') {
+    wideViewport.addEventListener('change', closeMenuOnWide);
+  } else if (typeof wideViewport.addListener === 'function') {
+    wideViewport.addListener(closeMenuOnWide);
+  }
 
   /* ----------------------------------------------------------------------
      Header, scroll progress, back-to-top, and active-section navigation
@@ -248,10 +259,12 @@
     { passive: true }
   );
 
-  /* Prime the initial UI without reading layout. A synchronous layout read here
-     would force the whole document to lay out inside this script's task, after
-     first paint, which profile tools charge as blocking time. The real scroll
-     handler measures once the page is already laid out. */
+  /* Prime the initial UI after the first painted frame. Reading `scrollY` in the
+     same task that appended the progress bar and cursor glow — or even in the
+     first animation frame, which still runs before that paint — forces the
+     browser to lay the whole document out a second time. On a throttled phone
+     that is a ~1 s blocking task. Two frames later the layout is clean and the
+     read is effectively free. */
   const primeScrollState = () => {
     const scrolled = window.scrollY > 8;
     header?.classList.toggle('is-scrolled', scrolled);
@@ -265,7 +278,9 @@
 
     if (window.scrollY <= 0) progressFill.style.transform = 'scaleX(0)';
   };
-  primeScrollState();
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(primeScrollState);
+  });
 
   backToTop?.addEventListener('click', () => {
     window.scrollTo({
@@ -625,6 +640,7 @@
 
     const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (connection?.saveData) return;
+    if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) return;
 
     sceneBooted = true;
     try {
