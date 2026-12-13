@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>M. M. Sadikul Islam — AI/ML &amp; Computer Vision Portfolio</title>
+    <title>M. M. Sadikul Islam (Jesan) — AI/ML &amp; Computer Vision Portfolio</title>
     <meta
       name="description"
-      content="M. M. Sadikul Islam is a final-semester CSE student at IIUC, building computer vision and full-stack projects. Open to AI/ML internships and ML engineer roles."
+      content="M. M. Sadikul Islam (Jesan) is a final-semester CSE student at IIUC, building computer vision and full-stack projects. Open to AI/ML internships and ML engineer roles."
     />
     <meta name="author" content="M. M. Sadikul Islam" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://sadikuljesan.me/" />
 
-    <meta name="theme-color" content="#f7f9fc" />
+    <meta name="theme-color" content="#04070f" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sadikuljesan.me/" />
-    <meta property="og:title" content="M. M. Sadikul Islam — AI/ML &amp; Computer Vision Portfolio" />
+    <meta property="og:title" content="M. M. Sadikul Islam (Jesan) — AI/ML &amp; Computer Vision Portfolio" />
     <meta
       property="og:description"
       content="Final-semester CSE student at IIUC, building computer vision and full-stack projects. Open to AI/ML internships and ML engineer roles."
@@ -26,12 +26,12 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="M. M. Sadikul Islam — AI/ML, computer vision, and full-stack development" />
-    <meta property="og:site_name" content="M. M. Sadikul Islam" />
+    <meta property="og:site_name" content="M. M. Sadikul Islam (Jesan)" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="M. M. Sadikul Islam — AI/ML &amp; Computer Vision Portfolio" />
+    <meta name="twitter:title" content="M. M. Sadikul Islam (Jesan) — AI/ML &amp; Computer Vision Portfolio" />
     <meta
       name="twitter:description"
       content="Final-semester CSE student at IIUC, building computer vision and full-stack projects. Open to AI/ML internships and ML engineer roles."
@@ -39,7 +39,13 @@
     <meta name="twitter:image" content="https://sadikuljesan.me/assets/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preload" href="/assets/fonts/space-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/fonts/space-grotesk-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="styles.css" />
 
     <noscript>
@@ -61,6 +67,19 @@
           opacity: 1 !important;
           transform: none !important;
         }
+        .scroll-progress,
+        .cursor-glow {
+          display: none;
+        }
+        .hero-role-typed {
+          display: none;
+        }
+        .hero-role-visual {
+          display: none;
+        }
+        .hero-role-static {
+          display: inline !important;
+        }
       </style>
     </noscript>
 
@@ -68,20 +87,15 @@
       (function () {
         try {
           var stored = localStorage.getItem('theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
+          var theme = stored === 'light' ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme;
 
           var themeColor = document.querySelector('meta[name="theme-color"]');
           if (themeColor) {
-            themeColor.setAttribute('content', theme === 'dark' ? '#050b16' : '#f7f9fc');
+            themeColor.setAttribute('content', theme === 'dark' ? '#04070f' : '#f3f6ff');
           }
         } catch (error) {
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.theme = 'dark';
         }
       })();
     </script>
@@ -91,6 +105,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "M. M. Sadikul Islam",
+        "alternateName": "Jesan",
         "jobTitle": "CSE student and aspiring AI/ML engineer",
         "url": "https://sadikuljesan.me/",
         "email": "mailto:sadikul.jesan@gmail.com",
@@ -197,18 +212,43 @@
 
     <main id="main">
       <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="hero-fallback" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-orbit" aria-hidden="true">
+          <span class="orbit orbit-a"></span>
+          <span class="orbit orbit-b"></span>
+          <span class="orbit orbit-c"></span>
+        </div>
+        <div class="hero-scene" data-hero-scene aria-hidden="true"></div>
+        <div class="hero-glyphs" aria-hidden="true">
+          <span style="--x: 5%; --y: 26%; --d: -1.2s">x ∈ ℝ<sup>224×224×3</sup></span>
+          <span style="--x: 78%; --y: 18%; --d: -4.6s">conv2d → attn</span>
+          <span style="--x: 10%; --y: 74%; --d: -2.8s">softmax(logits)</span>
+          <span style="--x: 82%; --y: 70%; --d: -6.1s">loss ↓</span>
+          <span style="--x: 70%; --y: 84%; --d: -3.4s">[B, C, H, W]</span>
+        </div>
+
         <div class="container hero-inner">
-          <p class="eyebrow">CSE student · AI/ML · Computer vision</p>
-          <h1 id="hero-title">M. M. <span class="gradient-text">Sadikul Islam</span></h1>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>CSE student · AI/ML · Computer vision</p>
+          <h1 id="hero-title">M. M. <span class="gradient-text">Sadikul Islam</span> <span class="hero-alias">(Jesan)</span></h1>
+          <p class="hero-role">
+            <span class="sr-only">Focus areas: AI/ML, computer vision, and full-stack development.</span>
+            <span class="hero-role-static">AI/ML · Computer Vision · Full-Stack</span>
+            <span class="hero-role-visual" aria-hidden="true">
+              <span class="hero-role-prompt">❯</span>
+              <span class="hero-role-typed" data-typed>AI/ML</span>
+              <span class="caret" data-caret></span>
+            </span>
+          </p>
           <p class="hero-lead">
-            Final-semester CSE student moving from web development into AI/ML engineering — building
-            computer vision, full-stack, and research projects that solve practical problems.
+            Final-semester CSE student moving from web development into AI/ML engineering, building
+            computer vision, full-stack, and research projects around practical problems.
           </p>
 
           <!-- TODO: Add a confirmed professional photo here if the owner wants one. -->
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn btn-primary" href="#projects"><span>View projects</span></a>
             <a class="btn btn-secondary" href="/Sadikul_Islam_CV.pdf" download>Download CV</a>
             <a class="btn btn-ghost" href="#contact">Contact</a>
           </div>
@@ -253,23 +293,23 @@
                 hackathon delivery, and research. I'm a co-author of an accepted conference paper.
               </p>
               <p>
-                I like taking a project from a messy problem to a working product — from training a
-                handwriting classifier and checking its output against a national medicine database, to
-                building study tools for university students. I care about clean interfaces, honest
-                results, and systems that handle uncertainty safely.
+                I like taking a project from a messy problem to a working product — whether that's
+                training a handwriting classifier and validating its output against a national
+                medicine database, or building study tools for university students. I care about clean
+                interfaces, honest results, and systems that handle uncertainty safely.
               </p>
 
               <div class="callout">
                 <h3>What I'm looking for</h3>
                 <p>
-                  AI/ML internships, ML engineer and related roles in Dhaka, Chattogram, abroad, remote
-                  or hybrid.
+                  AI/ML internships and ML engineer roles in Dhaka, Chattogram, or abroad — on-site,
+                  remote, or hybrid.
                 </p>
               </div>
 
               <p class="muted-note">
-                Still learning ML: online courses in DataCamp and Inria scikit-learn are in progress,
-                not completed certifications.
+                Still learning ML: the DataCamp and Inria scikit-learn courses are in progress, not
+                completed certifications.
               </p>
             </div>
 
@@ -314,13 +354,15 @@
           </div>
 
           <div class="featured-list">
-            <article class="project-featured card" data-reveal>
+            <article class="project-featured card" data-reveal data-tilt>
               <a class="project-cover" href="/projects/rxbondhu/" aria-label="Read the RxBondhu case study">
                 <img
                   src="assets/projects/rxbondhu.svg"
                   alt="Illustration of a handwritten prescription being scanned into a structured medicine schedule"
                   width="800"
                   height="500"
+                  loading="lazy"
+                  decoding="async"
                 />
               </a>
               <div class="project-body">
@@ -336,9 +378,10 @@
                   track.
                 </p>
                 <ul class="metric-list" aria-label="RxBondhu results">
-                  <li><strong>95.9%</strong><span>word-crop test accuracy</span></li>
-                  <li><strong>23,804</strong><span>DGDA brands checked</span></li>
-                  <li><strong>159</strong><span>automated tests</span></li>
+                  <li><strong data-count="95.9" data-decimals="1" data-suffix="%">95.9%</strong><span>word-crop test accuracy</span></li>
+                  <li><strong data-count="4680">4,680</strong><span>handwriting training images</span></li>
+                  <li><strong data-count="23804">23,804</strong><span>DGDA brands checked</span></li>
+                  <li><strong data-count="159">159</strong><span>automated tests</span></li>
                 </ul>
                 <ul class="tag-list" aria-label="RxBondhu technologies">
                   <li>PyTorch</li>
@@ -355,13 +398,15 @@
               </div>
             </article>
 
-            <article class="project-featured card" data-reveal>
+            <article class="project-featured card" data-reveal data-tilt>
               <a class="project-cover" href="/projects/framedit/" aria-label="Read the FramedIt case study">
                 <img
                   src="assets/projects/framedit.svg"
                   alt="Illustration of a study platform with syllabi, schedules, notes, and AI tools"
                   width="800"
                   height="500"
+                  loading="lazy"
+                  decoding="async"
                 />
               </a>
               <div class="project-body">
@@ -579,7 +624,7 @@
                   </li>
                 </ul>
                 <p class="timeline-summary">
-                  Trained or managed 60+ interns, recruited or onboarded 25, 20 hours per week.
+                  Trained or managed 60+ interns and recruited or onboarded 25, at 20 hours per week.
                 </p>
               </article>
             </li>
@@ -710,11 +755,11 @@
             <p class="eyebrow">Contact</p>
             <h2 id="contact-title">Hiring for AI/ML? Let's talk.</h2>
             <p class="contact-lead">
-              Open to AI/ML internships and ML engineer roles in Dhaka, Chattogram, abroad, remote or
-              hybrid.
+              Open to AI/ML internships and ML engineer roles in Dhaka, Chattogram, or abroad —
+              on-site, remote, or hybrid.
             </p>
             <div class="contact-actions">
-              <a class="btn btn-primary" href="mailto:sadikul.jesan@gmail.com">Email me</a>
+              <a class="btn btn-primary" href="mailto:sadikul.jesan@gmail.com"><span>Email me</span></a>
               <a
                 class="btn btn-secondary"
                 href="https://www.linkedin.com/in/sadikul-islam-jesan/"
@@ -739,7 +784,7 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© <span data-year></span> M. M. Sadikul Islam</p>
+        <p>© <span data-year></span> M. M. Sadikul Islam (Jesan)</p>
         <p class="footer-note">Built with semantic HTML, CSS, and vanilla JavaScript.</p>
         <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
@@ -752,3 +797,5 @@
     <script src="script.js" defer></script>
   </body>
 </html>
+
+
