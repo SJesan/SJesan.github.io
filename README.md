@@ -57,6 +57,8 @@ root-relative assets expect a server.
 - **Accessibility.** Text contrast is AA or better in both themes, focus rings are always visible,
   the canvas is `aria-hidden`, navigation never depends on animation, and a static role line replaces
   the typing effect under reduced motion.
+- **Startup.** Scroll state is read only after the first painted frame and the scene loads on idle
+  after `load`, so neither forces a synchronous layout of the whole page while it is still loading.
 
 ## Checks
 
