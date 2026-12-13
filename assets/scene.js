@@ -27,6 +27,8 @@ const PALETTES = {
     lineOpacity: 0.2,
     pointSize: 0.24,
     pulseSize: 0.4,
+    pulseGlowSize: 1.15,
+    pulseGlowOpacity: 0.22,
     blending: THREE.AdditiveBlending,
     fogDensity: 0.048,
   },
@@ -41,6 +43,8 @@ const PALETTES = {
     lineOpacity: 0.26,
     pointSize: 0.2,
     pulseSize: 0.34,
+    pulseGlowSize: 0.95,
+    pulseGlowOpacity: 0.12,
     blending: THREE.NormalBlending,
     fogDensity: 0.036,
   },
@@ -110,7 +114,7 @@ export async function initHeroScene({ sceneEl, heroEl }) {
   const tiny = width < 480;
   const count = tiny ? 66 : compact ? 100 : 148;
   const neighbourCount = compact ? 2 : 3;
-  const pulseCount = tiny ? 3 : compact ? 4 : 7;
+  const pulseCount = tiny ? 4 : compact ? 6 : 8;
 
   const renderer = new THREE.WebGLRenderer({
     alpha: true,
@@ -245,10 +249,28 @@ export async function initHeroScene({ sceneEl, heroEl }) {
   pulses.frustumCulled = false;
   root.add(pulses);
 
+  /* A second, larger pass over the same positions turns each pulse into a soft
+     comet-like glow without a shader or postprocessing. */
+  const pulseGlowMaterial = new THREE.PointsMaterial({
+    size: palette.pulseGlowSize,
+    map: sprite,
+    transparent: true,
+    opacity: palette.pulseGlowOpacity,
+    depthWrite: false,
+    blending: palette.blending,
+    sizeAttenuation: true,
+    color: palette.pulse.clone(),
+    fog: true,
+  });
+
+  const pulseGlow = new THREE.Points(pulseGeometry, pulseGlowMaterial);
+  pulseGlow.frustumCulled = false;
+  root.add(pulseGlow);
+
   const pulseState = Array.from({ length: pulseCount }, () => ({
     edge: Math.floor(Math.random() * Math.max(1, edgePairs.length)),
     progress: Math.random(),
-    speed: 0.16 + Math.random() * 0.34,
+    speed: 0.2 + Math.random() * 0.4,
   }));
 
   pulseState.forEach((pulse, index) => {
@@ -299,7 +321,10 @@ export async function initHeroScene({ sceneEl, heroEl }) {
     tilt.y = clamp((event.beta - 45) / 45, -1, 1);
   };
 
-  if (window.matchMedia('(pointer: coarse)').matches) {
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  const tiltGain = coarsePointer ? 0.6 : 0.35;
+
+  if (coarsePointer) {
     window.addEventListener('deviceorientation', onOrientation, { passive: true });
   }
 
@@ -335,6 +360,12 @@ export async function initHeroScene({ sceneEl, heroEl }) {
     pulseMaterial.color.copy(palette.pulse);
     pulseMaterial.blending = palette.blending;
     pulseMaterial.needsUpdate = true;
+
+    pulseGlowMaterial.size = palette.pulseGlowSize;
+    pulseGlowMaterial.opacity = palette.pulseGlowOpacity;
+    pulseGlowMaterial.color.copy(palette.pulse);
+    pulseGlowMaterial.blending = palette.blending;
+    pulseGlowMaterial.needsUpdate = true;
 
     scene.fog.color.copy(palette.fog);
     scene.fog.density = palette.fogDensity;
@@ -448,6 +479,20 @@ export async function initHeroScene({ sceneEl, heroEl }) {
 
     pointsGeometry.attributes.position.needsUpdate = true;
 
+    /* A slow wave travels up through the lattice while each node breathes on
+       its own phase. Both run off the CPU colour buffer, so no shader build is
+       needed and the points keep their theme colours. */
+    const wave = time * 1.05;
+    for (let i = 0; i < count; i += 1) {
+      const wavePhase = wave - positions[i * 3 + 1] * 0.55 + nodeMix[i] * 2.4;
+      const glow = 0.78 + 0.34 * (0.5 + 0.5 * Math.sin(wavePhase));
+      colourArray[i * 3] = nodeColours[i].r * glow;
+      colourArray[i * 3 + 1] = nodeColours[i].g * glow;
+      colourArray[i * 3 + 2] = nodeColours[i].b * glow;
+    }
+    pointsGeometry.attributes.color.needsUpdate = true;
+    pointsMaterial.size = palette.pointSize * (1 + 0.055 * Math.sin(time * 1.15));
+
     for (let e = 0; e < edgePairs.length; e += 1) {
       const [a, b] = edgePairs[e];
       const out = e * 6;
@@ -460,6 +505,7 @@ export async function initHeroScene({ sceneEl, heroEl }) {
     }
 
     lineGeometry.attributes.position.needsUpdate = true;
+    lineMaterial.opacity = palette.lineOpacity * (0.82 + 0.24 * Math.sin(time * 0.9 + 0.6));
 
     for (let p = 0; p < pulseState.length; p += 1) {
       const pulse = pulseState[p];
@@ -468,7 +514,7 @@ export async function initHeroScene({ sceneEl, heroEl }) {
       if (pulse.progress >= 1) {
         pulse.progress = 0;
         pulse.edge = Math.floor(Math.random() * Math.max(1, edgePairs.length));
-        pulse.speed = 0.16 + Math.random() * 0.34;
+        pulse.speed = 0.2 + Math.random() * 0.4;
       }
 
       const pair = edgePairs[pulse.edge] || [0, 0];
@@ -485,13 +531,14 @@ export async function initHeroScene({ sceneEl, heroEl }) {
 
     pulseGeometry.attributes.position.needsUpdate = true;
 
-    root.rotation.y += delta * 0.045;
+    root.rotation.y += delta * (0.045 + heroProgress * 0.06);
     root.rotation.x = Math.sin(time * 0.11) * 0.05;
+    root.rotation.z = Math.sin(time * 0.07) * 0.025;
 
     const targetZ = 15.5 - heroProgress * 8.5;
     camera.position.z += (targetZ - camera.position.z) * 0.06;
-    camera.position.x += (parallax.x * 0.85 + tilt.x * 0.35 - camera.position.x) * 0.05;
-    camera.position.y += (parallax.y * 0.55 + tilt.y * 0.25 - camera.position.y) * 0.05;
+    camera.position.x += (parallax.x * 0.85 + tilt.x * tiltGain - camera.position.x) * 0.05;
+    camera.position.y += (parallax.y * 0.55 + tilt.y * tiltGain - camera.position.y) * 0.05;
     camera.lookAt(0, 0, 0);
 
     lineTargetA.copy(palette.lineA);
@@ -575,6 +622,7 @@ export async function initHeroScene({ sceneEl, heroEl }) {
       pointsMaterial.dispose();
       lineMaterial.dispose();
       pulseMaterial.dispose();
+      pulseGlowMaterial.dispose();
       sprite.dispose();
       renderer.dispose();
       renderer.domElement.remove();

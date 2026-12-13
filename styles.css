@@ -135,51 +135,6 @@
   --focus: #0e7490;
 }
 
-/* No-JS fallback: honour a light system preference when no theme is stored. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-
-    --bg: #f3f6ff;
-    --bg-deep: #e7eefc;
-    --bg-elev: #ffffff;
-    --bg-soft: #eaf0fb;
-    --surface: rgba(255, 255, 255, 0.66);
-    --surface-strong: rgba(255, 255, 255, 0.9);
-    --surface-flat: #ffffff;
-    --header-bg: rgba(243, 246, 255, 0.94);
-
-    --text: #071023;
-    --text-muted: #3e4d69;
-    --text-soft: #586783;
-
-    --border: rgba(16, 42, 92, 0.13);
-    --border-strong: rgba(16, 42, 92, 0.28);
-    --grid-line: rgba(16, 42, 92, 0.07);
-
-    --accent: #0e7490;
-    --accent-2: #6d28d9;
-    --accent-soft: rgba(14, 116, 144, 0.1);
-    --accent-2-soft: rgba(109, 40, 217, 0.09);
-    --accent-line: rgba(14, 116, 144, 0.38);
-    --on-accent: #ffffff;
-    --grad: linear-gradient(112deg, #0e7490 0%, #3157c8 52%, #6d28d9 100%);
-
-    --success: #047857;
-    --success-soft: rgba(4, 120, 87, 0.11);
-    --warning: #b45309;
-    --warning-soft: rgba(180, 83, 9, 0.12);
-
-    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05), 0 14px 32px -24px rgba(16, 24, 40, 0.28);
-    --shadow-md: 0 24px 55px -30px rgba(16, 24, 40, 0.3);
-    --shadow-lg: 0 40px 90px -40px rgba(16, 24, 40, 0.35);
-    --glow-cyan: 0 0 60px -20px rgba(14, 116, 144, 0.4);
-    --glow-violet: 0 0 70px -24px rgba(109, 40, 217, 0.4);
-
-    --focus: #0e7490;
-  }
-}
-
 /* 2. Base & accessibility ------------------------------------------------- */
 
 *,
@@ -669,6 +624,7 @@ ol {
 .hero-scene,
 .hero-fallback,
 .hero-grid,
+.hero-orbit,
 .hero-glyphs {
   position: absolute;
   inset: 0;
@@ -702,6 +658,24 @@ ol {
     radial-gradient(30rem 24rem at 52% 92%, rgba(14, 116, 144, 0.08), transparent 68%);
 }
 
+/* Two colour clouds sit inside the static fallback. They are static layers
+   rather than animated ones: on a software rasterizer, drifting huge
+   gradients cost more than the effect is worth. The WebGL scene supplies the
+   motion when it is available. */
+.hero-fallback::before,
+.hero-fallback::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(42% 38% at 30% 42%, var(--accent-soft), transparent 70%);
+  transform: translate3d(-2%, -1%, 0) scale(1.05);
+}
+
+.hero-fallback::after {
+  background: radial-gradient(38% 34% at 72% 58%, var(--accent-2-soft), transparent 70%);
+  transform: translate3d(2%, 1%, 0) scale(1.03);
+}
+
 .hero.is-3d .hero-fallback {
   opacity: 0.55;
 }
@@ -714,6 +688,74 @@ ol {
   background-size: 64px 64px;
   mask-image: radial-gradient(70% 62% at 50% 44%, #000 12%, transparent 82%);
   -webkit-mask-image: radial-gradient(70% 62% at 50% 44%, #000 12%, transparent 82%);
+}
+
+/* Three tilted orbital rings add depth behind the network without a single
+   extra pixel of JS. The rings are static; only their tiny satellites pulse,
+   which keeps the hero cheap to rasterize while still feeling alive. */
+.hero-orbit {
+  z-index: 0;
+  perspective: 900px;
+}
+
+.hero-orbit .orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(112vw, 64rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  opacity: 0.2;
+  transform: translate(-50%, -50%) rotateX(72deg) rotateZ(18deg);
+  pointer-events: none;
+}
+
+.hero-orbit .orbit::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  animation: satellite-pulse 4.6s ease-in-out infinite;
+}
+
+.hero-orbit .orbit-b {
+  width: min(84vw, 48rem);
+  border-color: var(--accent-2-soft);
+  border-style: dashed;
+  opacity: 0.24;
+  transform: translate(-50%, -50%) rotateX(63deg) rotateY(7deg) rotateZ(-32deg);
+}
+
+.hero-orbit .orbit-b::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
+  animation: satellite-pulse 5.8s ease-in-out infinite reverse;
+}
+
+.hero-orbit .orbit-c {
+  width: min(66vw, 38rem);
+  border-color: var(--border);
+  opacity: 0.3;
+  transform: translate(-50%, -50%) rotateX(76deg) rotateZ(64deg) scaleX(1.06);
+}
+
+.hero-orbit .orbit-c::before {
+  display: none;
 }
 
 .hero-glyphs {
@@ -806,6 +848,48 @@ ol {
   letter-spacing: 0.01em;
   vertical-align: 0.55em;
   white-space: nowrap;
+}
+
+/* Staggered entrance: each line rises in turn, so the first paint already has
+   motion on desktop and mobile without delaying the headline noticeably. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .eyebrow,
+  .hero h1,
+  .hero-role,
+  .hero-lead,
+  .hero-actions,
+  .hero .status-row,
+  .hero .social-row {
+    animation: hero-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero .eyebrow {
+    animation-delay: 0.05s;
+  }
+
+  .hero h1 {
+    animation-delay: 0.12s;
+  }
+
+  .hero-role {
+    animation-delay: 0.22s;
+  }
+
+  .hero-lead {
+    animation-delay: 0.3s;
+  }
+
+  .hero-actions {
+    animation-delay: 0.38s;
+  }
+
+  .hero .status-row {
+    animation-delay: 0.46s;
+  }
+
+  .hero .social-row {
+    animation-delay: 0.54s;
+  }
 }
 
 .hero-role {
@@ -2248,6 +2332,27 @@ ol {
   }
 }
 
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes satellite-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 [data-reveal] {
   opacity: 0;
   transform: translateY(26px);
@@ -2313,14 +2418,6 @@ ol {
 }
 
 @media (max-width: 760px) {
-  .site-header {
-  }
-
-  .card,
-  .panel,
-  .case-section {
-  }
-
   .research-grid,
   .skills-grid,
   .compact-grid,
@@ -2424,7 +2521,9 @@ ol {
   .pill-list li,
   .skill-group::before,
   .caret,
-  .hero-glyphs span {
+  .hero-glyphs span,
+  .hero-orbit .orbit::before,
+  .hero-orbit .orbit-b::after {
     animation: none !important;
   }
 
