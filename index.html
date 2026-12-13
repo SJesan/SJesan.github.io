@@ -87,12 +87,7 @@
       (function () {
         try {
           var stored = localStorage.getItem('theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
+          var theme = stored === 'light' ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme;
 
           var themeColor = document.querySelector('meta[name="theme-color"]');

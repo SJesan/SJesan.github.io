@@ -3,7 +3,6 @@
 
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   /* ----------------------------------------------------------------------
@@ -60,14 +59,6 @@
      Theme
      ---------------------------------------------------------------------- */
 
-  const readStoredTheme = () => {
-    try {
-      return localStorage.getItem('theme');
-    } catch (error) {
-      return null;
-    }
-  };
-
   const storeTheme = (theme) => {
     try {
       localStorage.setItem('theme', theme);
@@ -99,26 +90,11 @@
     syncThemeUi();
   };
 
-  applyTheme(
-    root.dataset.theme === 'dark' || root.dataset.theme === 'light'
-      ? root.dataset.theme
-      : systemTheme.matches
-        ? 'dark'
-        : 'light',
-    false
-  );
+  applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark', false);
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
-    });
-  }
-
-  if (typeof systemTheme.addEventListener === 'function') {
-    systemTheme.addEventListener('change', (event) => {
-      if (!readStoredTheme()) {
-        applyTheme(event.matches ? 'dark' : 'light', false);
-      }
     });
   }
 

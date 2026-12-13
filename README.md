@@ -46,6 +46,9 @@ root-relative assets expect a server.
 - **Mobile profile.** The scene drops from 148 to 66 nodes, caps the device pixel ratio at 1.5, and
   disables antialiasing on small screens. Rendering stops when the tab is hidden or the hero leaves
   the viewport.
+- **Theme.** A first visit always opens in dark mode. The header toggle stores an explicit light
+  choice in `localStorage`, which is restored on later visits; there is no automatic switch based on
+  the operating system preference.
 - **Fallback.** A CSS gradient layer sits behind the canvas, so a missing WebGL context, a blocked
   module, or reduced motion still shows a designed hero rather than a blank one.
 - **Accessibility.** Text contrast is AA or better in both themes, focus rings are always visible,
